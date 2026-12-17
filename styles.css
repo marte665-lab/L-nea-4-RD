@@ -277,3 +277,7 @@ body[data-chip="hearts"] .game-cell.player-one:before,body[data-chip="hearts"] .
 .piece.style-crown.player-2{background:linear-gradient(135deg,#1E3A8A,#090D16);border:2px solid #38BDF8}.piece.style-crown.player-2::after{content:"💎"}
 @keyframes dropBounce{0%{transform:translateY(-220px)}75%{transform:translateY(6px)}100%{transform:translateY(0)}}
 @media(max-width:480px){.piece-selector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-cell .piece{font-size:clamp(13px,4vw,21px)}}
+
+/* Controles exclusivos de partidas en línea */
+.online-room-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center}
+.online-room-controls[hidden]{display:none!important}
