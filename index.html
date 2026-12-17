@@ -33,6 +33,8 @@
           <h3>01 · Jugadores</h3>
           <label for="setup-mode">¿Cómo quieres jugar?</label>
           <select id="setup-mode"><option value="cpu">Contra la máquina</option><option value="local">Dos jugadores · mismo dispositivo</option><option value="online">En línea · crear o unirse a sala</option></select>
+          <label for="player1-name">Nombre del jugador 1</label><input id="player1-name" maxlength="20" placeholder="Jugador 1" value="Jugador 1">
+          <label for="player2-name">Nombre del jugador 2</label><input id="player2-name" maxlength="20" placeholder="Jugador 2" value="Jugador 2">
           <label for="setup-level">Nivel de la máquina</label>
           <select id="setup-level">
             <option value="beginner">Novato</option><option value="easy">Aficionado</option><option value="intermediate" selected>Pelotero</option><option value="hard">MVP</option><option value="expert">Salón de la Fama</option>
@@ -84,6 +86,7 @@
           <p id="game-status">Tu turno. ¡Conecta cuatro!</p>
           <p id="score" class="score">Victorias 0 · Derrotas 0 · Empates 0</p>
         </div>
+        <div id="series-scoreboard" class="series-board"><div class="series-players"><span id="p1-display-name">Jugador 1</span><strong id="series-score">0 - 0</strong><span id="p2-display-name">Computadora</span></div><div id="series-alert" class="series-alert">Serie al mejor de 7 · gana quien llegue a 4</div></div>
         <div class="board-wrap">
           <div id="game-board" class="game-board" role="grid" aria-label="Tablero de siete columnas y seis filas"></div>
         </div>
@@ -106,8 +109,11 @@
           <button id="share-native" class="button button-primary" type="button">Compartir</button><button id="copy-link" class="button button-quiet" type="button">Copiar enlace</button><button id="share-whatsapp" class="button button-quiet" type="button">WhatsApp</button><button id="share-facebook" class="button button-quiet" type="button">Facebook</button><button id="share-telegram" class="button button-quiet" type="button">Telegram</button><button id="share-x" class="button button-quiet" type="button">X</button>
         </div></div><input id="share-url" class="share-url" type="text" readonly aria-label="Enlace público del juego">
       </section>
-      <footer class="site-footer"><p>LÍNEA 4 RD 🇩🇴 · Hecho para jugar y compartir.</p></footer>
+      <footer class="app-footer"><p>LÍNEA 4 RD 🇩🇴 · <strong>Creado por Héctor Marte</strong></p></footer>
     </section>
+    <div id="victory-overlay" class="victory-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="victory-winner-name">
+      <div class="victory-card"><span id="victory-phrase" class="victory-phrase">¡JONRÓN POR TODO EL MEDIO!</span><h1 id="victory-winner-name" class="victory-title">¡GANA JUGADOR 1!</h1><p id="victory-series-status" class="victory-series">La serie está 1 a 0</p><div class="victory-actions"><button id="victory-rematch" class="btn-revancha" type="button">Jugar revancha</button><button id="new-series" class="button button-quiet" type="button">Nueva serie</button></div></div>
+    </div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./app.js" defer></script>
