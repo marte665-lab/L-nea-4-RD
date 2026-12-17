@@ -90,7 +90,7 @@
         <div class="online-actions"><button id="create-room" class="button button-primary" type="button">Crear sala</button></div>
         <label for="room-code">Código de sala</label><input id="room-code" maxlength="6" placeholder="Ej. A7K9PQ" autocomplete="off">
         <button id="join-room" class="button button-quiet" type="button">Unirme a una sala</button>
-        <p id="online-message" class="setup-hint" aria-live="polite">Crea una sala y comparte el código con tu rival.</p>
+        <p id="online-message" class="setup-hint" aria-live="polite">Crea una sala y comparte el código con tu rival.</p><button id="exit-room-lobby" class="button button-quiet" type="button">Salir de la sala</button>
         <div id="room-invite" hidden><strong>Comparte este código:</strong><div class="room-code-display" id="room-code-display"></div><button id="copy-room-link" class="button button-quiet" type="button">Copiar invitación</button></div>
       </article>
       <button id="start-game" class="button button-primary start-game btn-start" type="button" onclick="iniciarPartidaConfigurada()">COMENZAR PARTIDA →</button>
@@ -103,7 +103,7 @@
           <span class="brand-mark">4</span>
           <div><p class="eyebrow">REPÚBLICA DOMINICANA</p><h1>LÍNEA 4 <span>RD 🇩🇴</span></h1></div>
         </div>
-        <button id="replay-button" class="button button-primary" type="button">Revancha</button>
+        <div class="online-room-controls" id="online-game-controls" hidden><button id="online-leave" class="button button-quiet" type="button">Salir de la sala</button><button id="online-abandon" class="button button-quiet" type="button">Abandonar · dar victoria</button></div><button id="replay-button" class="button button-primary" type="button">Revancha</button>
       </header>
       <section id="game-panel" class="game-panel" aria-label="Juego Línea 4">
         <div class="status-row" aria-live="polite">
