@@ -352,3 +352,7 @@ body[data-chip="hearts"] .game-cell.player-one:before,body[data-chip="hearts"] .
 .victory-card{pointer-events:auto;width:min(100%,370px);padding:18px 18px 16px;border-width:2px;box-shadow:0 0 35px #f59e0b99,0 14px 35px #000b}
 .victory-title{font-size:clamp(30px,7vw,40px);margin:7px 0}
 .victory-series{font-size:13px;margin-bottom:14px}
+
+
+/* Identificador visible del tipo de partida */
+.game-mode-indicator{width:fit-content;max-width:100%;margin:0 auto 12px;padding:9px 16px;border:1px solid #67c5ff;border-radius:999px;background:linear-gradient(120deg,#123b67,#071b35);color:#e8f6ff;font-size:12px;font-weight:900;letter-spacing:.08em;text-align:center;box-shadow:0 0 20px #168bd833}
