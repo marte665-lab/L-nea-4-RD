@@ -342,3 +342,13 @@ body[data-chip="hearts"] .game-cell.player-one:before,body[data-chip="hearts"] .
 .piece.style-uvas.player-2{background:radial-gradient(circle at 30% 25%,#fef08a,#eab308 48%,#854d0e);border:2px solid #fef9c3}.piece.style-uvas.player-2:after{content:"🍇"}
 .piece.style-manzana.player-1{background:radial-gradient(circle at 30% 25%,#fecaca,#ef4444 48%,#7f1d1d);border:2px solid #fee2e2}.piece.style-manzana.player-1:after{content:"🍎"}
 .piece.style-manzana.player-2{background:radial-gradient(circle at 30% 25%,#d9f99d,#84cc16 48%,#365314);border:2px solid #ecfccb}.piece.style-manzana.player-2:after{content:"🍏"}
+
+
+/* Victoria: línea ganadora visible también en partidas online */
+.game-cell.winning{position:relative;z-index:2;outline:3px solid #fff4a3;outline-offset:1px;box-shadow:0 0 0 5px #f59e0b99,0 0 22px 9px #ffe66d, inset 0 0 14px #fff8!important;animation:winner-cell-glow .8s ease-in-out infinite alternate!important}
+.game-cell.winning .piece{filter:brightness(1.35) saturate(1.25);box-shadow:0 0 0 3px #fff,inset 0 0 12px #fff,0 0 16px 8px #ffe66d,0 0 32px 12px #f59e0b!important;transform:scale(1.08)}
+@keyframes winner-cell-glow{from{filter:brightness(1);outline-color:#fff4a3}to{filter:brightness(1.45);outline-color:#fff}}
+.victory-overlay{align-items:flex-start;padding-top:max(14px,env(safe-area-inset-top));background:rgba(8,16,33,.38);pointer-events:none}
+.victory-card{pointer-events:auto;width:min(100%,370px);padding:18px 18px 16px;border-width:2px;box-shadow:0 0 35px #f59e0b99,0 14px 35px #000b}
+.victory-title{font-size:clamp(30px,7vw,40px);margin:7px 0}
+.victory-series{font-size:13px;margin-bottom:14px}
