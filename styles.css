@@ -328,3 +328,17 @@ body[data-chip="hearts"] .game-cell.player-one:before,body[data-chip="hearts"] .
 .piece.style-frutas.player-2::after { content: "🍍"; }
 .piece.style-frutas { transition: transform .2s ease, box-shadow .2s ease; }
 .piece.style-frutas::after { display:block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.28)); }
+
+
+/* Coleccionador: colecciones disponibles desde el inicio */
+.collection-intro{margin:-7px 0 12px;color:#c5d4e8;font-size:12px;line-height:1.6}
+.piece-option{position:relative;min-height:54px}
+.piece-option.active:after{content:"✓ EQUIPADA";display:block;margin-top:4px;color:#fcd36a;font-size:9px;letter-spacing:.08em}
+.piece.style-fresa.player-1{background:radial-gradient(circle at 30% 25%,#ffb4c7,#f43f70 48%,#a30b36);border:2px solid #ffd1df}.piece.style-fresa.player-1:after{content:"🍓"}
+.piece.style-fresa.player-2{background:radial-gradient(circle at 30% 25%,#e9d5ff,#a855f7 48%,#581c87);border:2px solid #f3e8ff}.piece.style-fresa.player-2:after{content:"🫐"}
+.piece.style-sandia.player-1{background:radial-gradient(circle at 30% 25%,#bbf7d0,#22c55e 48%,#14532d);border:2px solid #dcfce7}.piece.style-sandia.player-1:after{content:"🍉"}
+.piece.style-sandia.player-2{background:radial-gradient(circle at 30% 25%,#fecaca,#ef4444 48%,#7f1d1d);border:2px solid #fee2e2}.piece.style-sandia.player-2:after{content:"🍉"}
+.piece.style-uvas.player-1{background:radial-gradient(circle at 30% 25%,#e9d5ff,#9333ea 48%,#581c87);border:2px solid #f3e8ff}.piece.style-uvas.player-1:after{content:"🍇"}
+.piece.style-uvas.player-2{background:radial-gradient(circle at 30% 25%,#fef08a,#eab308 48%,#854d0e);border:2px solid #fef9c3}.piece.style-uvas.player-2:after{content:"🍇"}
+.piece.style-manzana.player-1{background:radial-gradient(circle at 30% 25%,#fecaca,#ef4444 48%,#7f1d1d);border:2px solid #fee2e2}.piece.style-manzana.player-1:after{content:"🍎"}
+.piece.style-manzana.player-2{background:radial-gradient(circle at 30% 25%,#d9f99d,#84cc16 48%,#365314);border:2px solid #ecfccb}.piece.style-manzana.player-2:after{content:"🍏"}
