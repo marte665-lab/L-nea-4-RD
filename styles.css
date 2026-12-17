@@ -311,3 +311,20 @@ body[data-chip="hearts"] .game-cell.player-one:before,body[data-chip="hearts"] .
 .power-option.active{border-color:#ffd36a;background:linear-gradient(145deg,#68450f,#29354a);box-shadow:0 0 0 2px #f5b94233,0 0 18px #f5b94230}
 .power-option.used{opacity:.38;filter:grayscale(1);text-decoration:line-through}.power-option:disabled{cursor:not-allowed}
 @media(max-width:480px){.powers-panel{padding:12px}.powers-grid{gap:6px}.power-option{min-height:82px}.power-option .power-icon{font-size:22px}.power-option .power-name{font-size:.72rem}}
+
+
+/* Frutas RD: fichas tropicales con relieve y brillo */
+.piece.style-frutas.player-1 {
+  background: radial-gradient(circle at 30% 25%, #fff1a8 0%, #ffd84d 30%, #ff9f1c 70%, #e36414 100%);
+  border: 2px solid #fff3b0;
+  box-shadow: inset 0 3px 5px rgba(255,255,255,.65), inset 0 -5px 8px rgba(125,55,0,.32), 0 3px 7px rgba(0,0,0,.45);
+}
+.piece.style-frutas.player-1::after { content: "🥭"; }
+.piece.style-frutas.player-2 {
+  background: radial-gradient(circle at 30% 25%, #ffb3c1 0%, #ff758f 32%, #e63946 72%, #9b2226 100%);
+  border: 2px solid #ffccd5;
+  box-shadow: inset 0 3px 5px rgba(255,255,255,.6), inset 0 -5px 8px rgba(90,0,15,.32), 0 3px 7px rgba(0,0,0,.45);
+}
+.piece.style-frutas.player-2::after { content: "🍍"; }
+.piece.style-frutas { transition: transform .2s ease, box-shadow .2s ease; }
+.piece.style-frutas::after { display:block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.28)); }
