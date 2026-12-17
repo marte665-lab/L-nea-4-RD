@@ -1,0 +1,15 @@
+{
+  "name": "LÍNEA 4 RD",
+  "short_name": "LÍNEA 4 RD",
+  "description": "Conecta cuatro fichas y reta a tus amigos.",
+  "lang": "es-DO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B162C",
+  "theme_color": "#0B162C",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
