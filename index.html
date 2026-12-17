@@ -56,6 +56,14 @@
         </div>
       </div>
 
+
+      <div class="quick-controls">
+        <label for="theme-select">Escenario</label>
+        <select id="theme-select"><option value="baseball">Estadio de béisbol</option><option value="basketball">Cancha de baloncesto</option><option value="colmado">Colmado dominicano</option></select>
+        <button id="rules-toggle" class="button button-quiet" type="button">Reglas</button>
+        <button id="sound-toggle" class="button button-quiet" type="button">Sonido: activado</button>
+      </div>
+
       <div class="legend" aria-label="Jugadores">
         <span><i class="legend-piece player-one"></i> Jugador 1</span>
         <span><i class="legend-piece player-two"></i><span id="opponent-label">Computadora</span></span>
@@ -72,6 +80,24 @@
         <h2>Personaliza tu partida</h2>
         <p>Muy pronto: nuevas fichas, colores, fondos y tableros para desbloquear.</p>
       </article>
+    </section>
+
+
+    <section class="share-panel record-card" aria-label="Compartir el juego">
+      <h2>Invita a tus amigos a jugar</h2>
+      <p>Escanea el código QR o comparte LÍNEA 4 RD por tu aplicación favorita.</p>
+      <div class="share-content">
+        <img id="share-qr" alt="Código QR para compartir el juego" width="180" height="180">
+        <div class="share-actions">
+          <button id="share-native" class="button button-primary" type="button">Compartir</button>
+          <button id="copy-link" class="button button-quiet" type="button">Copiar enlace</button>
+          <button id="share-whatsapp" class="button button-quiet" type="button">WhatsApp</button>
+          <button id="share-facebook" class="button button-quiet" type="button">Facebook</button>
+          <button id="share-telegram" class="button button-quiet" type="button">Telegram</button>
+          <button id="share-x" class="button button-quiet" type="button">X</button>
+        </div>
+      </div>
+      <input id="share-url" class="share-url" type="text" readonly aria-label="Enlace público del juego">
     </section>
 
     <footer class="site-footer">
