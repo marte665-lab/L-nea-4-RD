@@ -45,7 +45,7 @@ $("setup-mode")?.addEventListener("change",e=>{$("setup-level").disabled=e.targe
 $("reset-record")?.addEventListener("click",()=>{stats={wins:0,losses:0,draws:0,streak:0,best:0};save()});
 $("rules-toggle")?.addEventListener("click",()=>banner("Reglas: coloca una ficha por turno. Gana quien conecte cuatro en horizontal, vertical o diagonal."));
 $("sound-toggle")?.addEventListener("click",e=>{e.currentTarget.textContent=e.currentTarget.textContent.includes("apagado")?"Sonido: activado":"Sonido: apagado"});
-mode="cpu";level="intermediate";shareSetup();init();showScreen("home-screen");
+mode="cpu";level="intermediate";shareSetup();const invite=new URLSearchParams(location.search).get("sala");if(invite){$("setup-mode").value="online";$("online-lobby").hidden=false;$("start-game").hidden=true;$("room-code").value=invite.toUpperCase();showScreen("setup-screen")}else showScreen("home-screen");init();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup);else setup();
