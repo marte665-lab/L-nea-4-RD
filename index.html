@@ -32,7 +32,7 @@
         <article class="setup-card">
           <h3>01 · Jugadores</h3>
           <label for="setup-mode">¿Cómo quieres jugar?</label>
-          <select id="setup-mode"><option value="cpu">Contra la máquina</option><option value="local">Dos jugadores · mismo dispositivo</option><option value="online" disabled>En línea · próximamente</option></select>
+          <select id="setup-mode"><option value="cpu">Contra la máquina</option><option value="local">Dos jugadores · mismo dispositivo</option><option value="online">En línea · crear o unirse a sala</option></select>
           <label for="setup-level">Nivel de la máquina</label>
           <select id="setup-level">
             <option value="beginner">Novato</option><option value="easy">Aficionado</option><option value="intermediate" selected>Pelotero</option><option value="hard">MVP</option><option value="expert">Salón de la Fama</option>
@@ -58,6 +58,15 @@
           <p class="setup-hint">Gana quien conecte primero cuatro fichas.</p>
         </article>
       </div>
+      <article id="online-lobby" class="setup-card online-lobby" hidden>
+        <h3>05 · Sala en línea</h3>
+        <label for="online-name">Tu nombre</label><input id="online-name" maxlength="24" placeholder="Escribe tu nombre" value="Jugador">
+        <div class="online-actions"><button id="create-room" class="button button-primary" type="button">Crear sala</button></div>
+        <label for="room-code">Código de sala</label><input id="room-code" maxlength="6" placeholder="Ej. A7K9PQ" autocomplete="off">
+        <button id="join-room" class="button button-quiet" type="button">Unirme a una sala</button>
+        <p id="online-message" class="setup-hint" aria-live="polite">Crea una sala y comparte el código con tu rival.</p>
+        <div id="room-invite" hidden><strong>Comparte este código:</strong><div class="room-code-display" id="room-code-display"></div><button id="copy-room-link" class="button button-quiet" type="button">Copiar invitación</button></div>
+      </article>
       <button id="start-game" class="button button-primary start-game" type="button">COMENZAR PARTIDA <span>→</span></button>
     </section>
 
@@ -100,6 +109,6 @@
       <footer class="site-footer"><p>LÍNEA 4 RD 🇩🇴 · Hecho para jugar y compartir.</p></footer>
     </section>
   </main>
-  <script src="./app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="./app.js" defer></script>
 </body>
 </html>
