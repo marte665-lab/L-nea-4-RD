@@ -241,3 +241,12 @@ body[data-chip="hearts"] .game-cell.player-one:before,body[data-chip="hearts"] .
 .app-footer strong{color:#FDE047}
 .setup-card input{width:100%;min-height:42px;padding:0 12px;border:1px solid #9db9db55;border-radius:11px;color:#fff;background:#07162d;font:500 13px Inter,sans-serif}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+
+/* Campos de nombres y duración de la serie */
+.setup-players-box{display:flex;flex-direction:column;gap:12px;background:rgba(11,22,44,.75);border:1px solid rgba(245,158,11,.4);border-radius:14px;padding:16px;margin:16px 0}
+.input-group{display:flex;flex-direction:column;gap:6px;text-align:left}
+.input-group label{font-size:.9rem;font-weight:600;color:#FDE047}
+.input-group input,.input-group select{width:100%;min-height:42px;background:#081021;border:1.5px solid #3B82F6;border-radius:8px;padding:10px 12px;color:#fff;font-size:1rem;outline:none}
+.input-group input:focus,.input-group select:focus{border-color:#F59E0B}
+.btn-start{display:block;width:100%;margin:18px auto 0}
