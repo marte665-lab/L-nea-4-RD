@@ -281,3 +281,23 @@ body[data-chip="hearts"] .game-cell.player-one:before,body[data-chip="hearts"] .
 /* Controles exclusivos de partidas en línea */
 .online-room-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center}
 .online-room-controls[hidden]{display:none!important}
+
+
+/* Navegación principal: Inicio y Récord */
+.home-actions{display:grid;gap:12px;width:min(100%,340px);margin:0 auto}
+.home-actions .home-cta{width:100%;margin:0}
+.button-online{color:#eaf5ff;background:linear-gradient(135deg,#155e9a,#12356b);border:1px solid #67c5ff;box-shadow:0 8px 24px #168bd833}
+.bottom-nav{position:fixed;z-index:80;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;width:min( calc(100% - 28px),360px);padding:8px;border:1px solid #f5b94266;border-radius:20px;background:rgba(5,15,32,.94);backdrop-filter:blur(18px);box-shadow:0 12px 35px #0009}
+.bottom-nav[hidden]{display:none!important}
+.nav-item{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px solid transparent;border-radius:13px;background:transparent;color:#b9c7dc;font-size:13px;font-weight:800}
+.nav-item span{font-size:18px}
+.nav-item.active{color:#fff1bd;border-color:#f5b94288;background:linear-gradient(135deg,#9a5b0d66,#f59e0b20);box-shadow:inset 0 1px #fff3}
+.app-shell{padding-bottom:100px}
+.records-screen{min-height:calc(100vh - 130px);padding:clamp(18px,4vw,34px);border:1px solid #f5b94266;border-radius:24px;background:linear-gradient(145deg,#10294df2,#071225f7);box-shadow:var(--shadow)}
+.records-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:24px 0 16px}
+.record-stat{display:flex;flex-direction:column;align-items:center;gap:7px;padding:22px 12px;border:1px solid #8eb8e744;border-radius:18px;background:linear-gradient(145deg,#1a3964a8,#08172ddb);box-shadow:inset 0 1px #fff2}
+.record-stat span{font-size:25px}
+.record-stat strong{font:700 clamp(30px,7vw,42px) Oswald,sans-serif;color:#fcd36a}
+.record-stat small{font-size:12px;color:#bdcce0;font-weight:700}
+.records-note{color:#9fb2cd;font-size:12px;margin:8px 0 18px}
+@media(max-width:480px){.bottom-nav{bottom:max(8px,env(safe-area-inset-bottom));}.nav-item{min-height:45px}.records-screen{border-radius:18px}.records-grid{gap:9px}.record-stat{padding:18px 8px}}
