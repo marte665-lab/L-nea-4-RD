@@ -33,8 +33,24 @@
           <h3>01 · Jugadores</h3>
           <label for="setup-mode">¿Cómo quieres jugar?</label>
           <select id="setup-mode"><option value="cpu">Contra la máquina</option><option value="local">Dos jugadores · mismo dispositivo</option><option value="online">En línea · crear o unirse a sala</option></select>
-          <label for="player1-name">Nombre del jugador 1</label><input id="player1-name" maxlength="20" placeholder="Jugador 1" value="Jugador 1">
-          <label for="player2-name">Nombre del jugador 2</label><input id="player2-name" maxlength="20" placeholder="Jugador 2" value="Jugador 2">
+          <div class="setup-players-box">
+            <div class="input-group">
+              <label for="input-p1-name">Nombre Jugador 1</label>
+              <input type="text" id="input-p1-name" placeholder="Ej. Héctor" maxlength="16">
+            </div>
+            <div class="input-group" id="p2-name-wrapper" style="display:none;">
+              <label for="input-p2-name">Nombre Jugador 2</label>
+              <input type="text" id="input-p2-name" placeholder="Ej. Carlos" maxlength="16">
+            </div>
+            <div class="input-group">
+              <label for="select-series-wins">¿A cuántos juegos es la serie?</label>
+              <select id="select-series-wins">
+                <option value="3">A ganar 3 juegos (Mejor de 5)</option>
+                <option value="4" selected>A ganar 4 juegos (Mejor de 7)</option>
+                <option value="5">A ganar 5 juegos (Mejor de 9)</option>
+              </select>
+            </div>
+          </div>
           <label for="setup-level">Nivel de la máquina</label>
           <select id="setup-level">
             <option value="beginner">Novato</option><option value="easy">Aficionado</option><option value="intermediate" selected>Pelotero</option><option value="hard">MVP</option><option value="expert">Salón de la Fama</option>
@@ -69,7 +85,7 @@
         <p id="online-message" class="setup-hint" aria-live="polite">Crea una sala y comparte el código con tu rival.</p>
         <div id="room-invite" hidden><strong>Comparte este código:</strong><div class="room-code-display" id="room-code-display"></div><button id="copy-room-link" class="button button-quiet" type="button">Copiar invitación</button></div>
       </article>
-      <button id="start-game" class="button button-primary start-game" type="button">COMENZAR PARTIDA <span>→</span></button>
+      <button id="start-game" class="button button-primary start-game btn-start" type="button" onclick="iniciarPartidaConfigurada()">COMENZAR PARTIDA →</button>
     </section>
 
     <section id="game-screen" class="screen game-screen" hidden>
