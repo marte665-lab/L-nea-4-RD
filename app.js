@@ -1,7 +1,9 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id), R=6,C=7;
-let board,turn=1,over=false,busy=false,mode="cpu",level="intermediate",stats,onlineRoom=null,onlineToken=null,onlinePlayer=0,onlineChannel=null,onlineReady=false;\nconst SB_URL="https://hjwbgizabxkpyvlmjnmc.supabase.co",SB_KEY="sb_publishable_01laPCbCEQohmxgoZ9ue8g_Hfy1LdR2";\nconst sb=window.supabase?.createClient(SB_URL,SB_KEY);
+let board,turn=1,over=false,busy=false,mode="cpu",level="intermediate",stats,onlineRoom=null,onlineToken=null,onlinePlayer=0,onlineChannel=null,onlineReady=false;
+const SB_URL="https://hjwbgizabxkpyvlmjnmc.supabase.co",SB_KEY="sb_publishable_01laPCbCEQohmxgoZ9ue8g_Hfy1LdR2";
+const sb=window.supabase?.createClient(SB_URL,SB_KEY);
 try{stats=JSON.parse(localStorage.getItem("linea4rd_stats"))||{wins:0,losses:0,draws:0,streak:0,best:0}}catch{stats={wins:0,losses:0,draws:0,streak:0,best:0}}
 const levels={beginner:1,easy:2,intermediate:3,hard:4,expert:5};
 const phrases={baseball:["¡JONRÓN POR TODO EL MEDIO!","¡QUÉ TABLAZO!","¡A LA CALLE!"],basketball:["¡CANASTO DE TRES!","¡CLAVADA ESPECTACULAR!","¡MVP DEL TORNEO!"],colmado:["¡CAPICÚA Y TRANQUE!","¡LE DISTE ZAPATO!","¡DOMINIO TOTAL!"]};
@@ -41,7 +43,8 @@ $("home-button")?.addEventListener("click",()=>showScreen("home-screen"));
 $("start-game")?.addEventListener("click",beginConfiguredGame);
 $("replay-button")?.addEventListener("click",init);
 $("change-setup")?.addEventListener("click",()=>showScreen("setup-screen"));
-$("setup-mode")?.addEventListener("change",e=>{$("setup-level").disabled=e.target.value!=="cpu";$("online-lobby").hidden=e.target.value!=="online";$ ("start-game").hidden=e.target.value==="online"});\n$("create-room")?.addEventListener("click",createOnlineRoom);$("join-room")?.addEventListener("click",joinOnlineRoom);$("copy-room-link")?.addEventListener("click",()=>{const link=location.href.split("#")[0]+"?sala="+$ ("room-code").value; navigator.clipboard?.writeText(link).then(()=>showOnlineMessage("Invitación copiada. Envíala a tu rival."))});
+$("setup-mode")?.addEventListener("change",e=>{$("setup-level").disabled=e.target.value!=="cpu";$("online-lobby").hidden=e.target.value!=="online";$("start-game").hidden=e.target.value==="online"});
+$("create-room")?.addEventListener("click",createOnlineRoom);$("join-room")?.addEventListener("click",joinOnlineRoom);$("copy-room-link")?.addEventListener("click",()=>{const link=location.href.split("#")[0]+"?sala="+$("room-code").value; navigator.clipboard?.writeText(link).then(()=>showOnlineMessage("Invitación copiada. Envíala a tu rival."))});
 $("reset-record")?.addEventListener("click",()=>{stats={wins:0,losses:0,draws:0,streak:0,best:0};save()});
 $("rules-toggle")?.addEventListener("click",()=>banner("Reglas: coloca una ficha por turno. Gana quien conecte cuatro en horizontal, vertical o diagonal."));
 $("sound-toggle")?.addEventListener("click",e=>{e.currentTarget.textContent=e.currentTarget.textContent.includes("apagado")?"Sonido: activado":"Sonido: apagado"});
