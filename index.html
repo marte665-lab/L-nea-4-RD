@@ -18,7 +18,10 @@
       <h1>LÍNEA 4 <span>RD 🇩🇴</span></h1>
       <p class="home-tagline">Piensa tu jugada. Conecta cuatro.</p>
       <p class="home-copy">La estrategia, la emoción y el orgullo dominicano se encuentran en el tablero.</p>
-      <button id="go-setup" class="button button-primary home-cta" type="button">NUEVA PARTIDA</button>
+      <div class="home-actions">
+        <button id="go-setup" class="button button-primary home-cta" type="button">🎮 NUEVA PARTIDA</button>
+        <button id="home-online" class="button button-online home-cta" type="button">🌐 JUEGA EN LÍNEA</button>
+      </div>
       <div class="home-foot">EL RETO COMIENZA AQUÍ</div>
     </section>
 
@@ -135,6 +138,25 @@
       </section>
       <footer class="app-footer"><p>LÍNEA 4 RD 🇩🇴 · <strong>Creado por Héctor Marte</strong></p></footer>
     </section>
+    <section id="records-screen" class="screen records-screen" hidden>
+      <header class="screen-heading">
+        <button id="records-back" class="button button-quiet" type="button">← Inicio</button>
+        <div><p class="eyebrow">TU HISTORIAL</p><h2>Récord de juego</h2></div>
+        <span class="flag-mark">🏆</span>
+      </header>
+      <div class="records-grid">
+        <article class="record-stat"><span>🏆</span><strong id="record-wins">0</strong><small>Victorias</small></article>
+        <article class="record-stat"><span>⚔️</span><strong id="record-losses">0</strong><small>Derrotas</small></article>
+        <article class="record-stat"><span>🤝</span><strong id="record-draws">0</strong><small>Empates</small></article>
+        <article class="record-stat"><span>🔥</span><strong id="record-best">0</strong><small>Mejor racha</small></article>
+      </div>
+      <p class="records-note">Tus estadísticas se guardan en este dispositivo.</p>
+      <button id="records-reset" class="button button-quiet" type="button">Reiniciar récord</button>
+    </section>
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navegación principal">
+      <button id="nav-home" class="nav-item active" type="button" aria-current="page"><span>⌂</span>Inicio</button>
+      <button id="nav-records" class="nav-item" type="button"><span>🏆</span>Récord</button>
+    </nav>
     <div id="victory-overlay" class="victory-overlay" style="display:none" role="dialog" aria-modal="true" aria-labelledby="victory-winner-name">
       <div class="victory-card"><span id="victory-phrase" class="victory-phrase">¡JONRÓN POR TODO EL MEDIO!</span><h1 id="victory-winner-name" class="victory-title">¡GANA JUGADOR 1!</h1><p id="victory-series-status" class="victory-series">La serie está 1 a 0</p><div class="victory-actions"><button id="victory-rematch" class="btn-revancha" type="button">Jugar revancha</button><button id="new-series" class="button button-quiet" type="button">Nueva serie</button></div></div>
     </div>
