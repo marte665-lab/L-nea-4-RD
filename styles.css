@@ -250,3 +250,30 @@ body[data-chip="hearts"] .game-cell.player-one:before,body[data-chip="hearts"] .
 .input-group input,.input-group select{width:100%;min-height:42px;background:#081021;border:1.5px solid #3B82F6;border-radius:8px;padding:10px 12px;color:#fff;font-size:1rem;outline:none}
 .input-group input:focus,.input-group select:focus{border-color:#F59E0B}
 .btn-start{display:block;width:100%;margin:18px auto 0}
+
+
+/* Selector y fichas personalizables LÍNEA 4 RD */
+.piece-selector-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-top:10px}
+.piece-option{min-height:44px;background:#081021;color:#fff;border:1.5px solid #3B82F6;border-radius:10px;padding:10px 8px;font-weight:600;cursor:pointer;transition:all .2s ease}
+.piece-option.active,.piece-option:hover{border-color:#F59E0B;background:rgba(245,158,11,.2);transform:translateY(-2px)}
+.game-cell.player-one::before,.game-cell.player-two::before{content:none;display:none}
+.game-cell .piece{position:absolute;inset:8%;width:84%;height:84%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(15px,3.2vw,27px);line-height:1;box-shadow:inset 0 -4px 6px rgba(0,0,0,.4),0 3px 6px rgba(0,0,0,.5);animation:dropBounce .32s cubic-bezier(.25,1,.5,1);pointer-events:none}
+.game-cell .piece::after{display:block}
+.piece.style-classic.player-1{background:radial-gradient(circle at 30% 30%,#FF4D6D,#CE1126);border:2px solid #FFF}
+.piece.style-classic.player-2{background:radial-gradient(circle at 30% 30%,#FDE047,#D97706);border:2px solid #FFF}
+.piece.style-baseball.player-1{background:radial-gradient(circle at 30% 30%,#FFF,#CBD5E1);border:2px dashed #CE1126}
+.piece.style-baseball.player-2{background:radial-gradient(circle at 30% 30%,#60A5FA,#1E3A8A);border:2px dashed #FFF}
+.piece.style-baseball::after{content:"⚾"}
+.piece.style-basketball.player-1{background:radial-gradient(circle at 30% 30%,#FB923C,#C2410C);border:2px solid #1E293B}
+.piece.style-basketball.player-2{background:radial-gradient(circle at 30% 30%,#38BDF8,#0369A1);border:2px solid #0F172A}
+.piece.style-basketball::after{content:"🏀"}
+.piece.style-star.player-1{background:#CE1126;border:2px solid #FDE047}.piece.style-star.player-1::after{content:"⭐"}
+.piece.style-star.player-2{background:#1D4ED8;border:2px solid #FFF}.piece.style-star.player-2::after{content:"🌟"}
+.piece.style-heart.player-1{background:#FFE4E6;border:2px solid #CE1126}.piece.style-heart.player-1::after{content:"❤️"}
+.piece.style-heart.player-2{background:#DBEAFE;border:2px solid #1D4ED8}.piece.style-heart.player-2::after{content:"💙"}
+.piece.style-domino.player-1{background:#FFF;color:#0F172A;border:3px solid #CE1126;font-weight:900}.piece.style-domino.player-1::after{content:"6·6";font-size:.75em}
+.piece.style-domino.player-2{background:#0F172A;color:#FDE047;border:3px solid #1D4ED8;font-weight:900}.piece.style-domino.player-2::after{content:"RD";font-size:.75em}
+.piece.style-crown.player-1{background:linear-gradient(135deg,#CE1126,#7F1D1D);border:2px solid #FDE047}.piece.style-crown.player-1::after{content:"👑"}
+.piece.style-crown.player-2{background:linear-gradient(135deg,#1E3A8A,#090D16);border:2px solid #38BDF8}.piece.style-crown.player-2::after{content:"💎"}
+@keyframes dropBounce{0%{transform:translateY(-220px)}75%{transform:translateY(6px)}100%{transform:translateY(0)}}
+@media(max-width:480px){.piece-selector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-cell .piece{font-size:clamp(13px,4vw,21px)}}
