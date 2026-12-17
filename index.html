@@ -64,9 +64,17 @@
         </article>
         <article class="setup-card">
           <h3>03 · Tus fichas</h3>
-          <label for="setup-chip">Estilo de fichas</label>
-          <select id="setup-chip"><option value="classic">Clásicas · rojo y dorado</option><option value="stars">Estrellas</option><option value="baseball">Béisbol</option><option value="basketball">Baloncesto</option><option value="hearts">Corazones</option></select>
-          <p class="setup-hint">El tablero conserva los colores de LÍNEA 4 RD.</p>
+          <label>Elige el estilo de tus fichas</label>
+          <div class="piece-selector-grid" id="piece-selector" role="group" aria-label="Estilo de fichas">
+            <button type="button" class="piece-option active" data-piece-style="classic" aria-pressed="true">🔴🟡 Clásicas</button>
+            <button type="button" class="piece-option" data-piece-style="baseball" aria-pressed="false">⚾ Béisbol</button>
+            <button type="button" class="piece-option" data-piece-style="basketball" aria-pressed="false">🏀 Baloncesto</button>
+            <button type="button" class="piece-option" data-piece-style="star" aria-pressed="false">⭐ Estrella</button>
+            <button type="button" class="piece-option" data-piece-style="heart" aria-pressed="false">❤️ Corazón</button>
+            <button type="button" class="piece-option" data-piece-style="domino" aria-pressed="false">🁣 Dominó RD</button>
+            <button type="button" class="piece-option" data-piece-style="crown" aria-pressed="false">👑 Corona MVP</button>
+          </div>
+          <p class="setup-hint">Puedes cambiar las fichas antes de comenzar la partida.</p>
         </article>
         <article class="setup-card">
           <h3>04 · Reglas</h3>
