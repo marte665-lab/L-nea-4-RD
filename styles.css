@@ -216,3 +216,10 @@ body[data-chip="baseball"] .game-cell.player-one:before,body[data-chip="baseball
 body[data-chip="basketball"] .game-cell.player-one:before,body[data-chip="basketball"] .game-cell.player-two:before{background-image:repeating-linear-gradient(45deg,transparent 0 12px,#fff7 13px 14px,transparent 15px 26px),linear-gradient(145deg,#fff5,#0003)}
 body[data-chip="hearts"] .game-cell.player-one:before,body[data-chip="hearts"] .game-cell.player-two:before{clip-path:polygon(50% 92%,10% 55%,4% 35%,12% 13%,32% 8%,50% 27%,68% 8%,88% 13%,96% 35%,90% 55%)}
 @media(max-width:620px){.home-screen{min-height:calc(100vh - 30px);border-radius:20px}.setup-grid{grid-template-columns:1fr}.screen-heading{align-items:flex-start}.screen-heading>.button{font-size:10px;padding:0 9px}.game-heading .brand-mark{display:none}.game-heading h1{font-size:18px}.game-heading .eyebrow{font-size:7px}.game-heading .button{font-size:10px;padding:0 9px}.setup-card{padding:15px}.game-screen .game-panel{padding:12px 8px}.game-screen .lower-panel{grid-template-columns:1fr 1fr}}
+
+.online-lobby{grid-column:1/-1;border-color:#f59e0b88;background:linear-gradient(145deg,#183d6dcc,#08172df2)}
+.online-lobby input{width:100%;min-height:44px;padding:0 12px;border:1px solid #9db9db66;border-radius:10px;color:#fff;background:#07162d;font:600 14px Inter,sans-serif;text-transform:uppercase}
+.online-actions{display:flex;gap:10px;margin:12px 0}
+.online-lobby>button{margin-top:10px}
+.room-code-display{margin:10px 0;padding:12px;border:1px dashed #fcd36a;border-radius:12px;color:#fcd36a;font:700 28px Oswald,sans-serif;letter-spacing:.2em;text-align:center}
+@media(max-width:620px){.online-lobby{grid-column:auto}}
