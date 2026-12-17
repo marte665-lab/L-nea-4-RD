@@ -12,97 +12,93 @@
 </head>
 <body>
   <main class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">4</span>
-        <div>
-          <p class="eyebrow">REPÚBLICA DOMINICANA</p>
-          <h1>LÍNEA 4 <span>RD 🇩🇴</span></h1>
-        </div>
-      </div>
-      <p class="tagline">Piensa tu jugada. Conecta cuatro.</p>
-    </header>
+    <section id="home-screen" class="screen home-screen">
+      <div class="home-emblem"><span>4</span><small>RD 🇩🇴</small></div>
+      <p class="eyebrow">REPÚBLICA DOMINICANA PRESENTA</p>
+      <h1>LÍNEA 4 <span>RD 🇩🇴</span></h1>
+      <p class="home-tagline">Piensa tu jugada. Conecta cuatro.</p>
+      <p class="home-copy">La estrategia, la emoción y el orgullo dominicano se encuentran en el tablero.</p>
+      <button id="go-setup" class="button button-primary home-cta" type="button">NUEVA PARTIDA</button>
+      <div class="home-foot">EL RETO COMIENZA AQUÍ</div>
+    </section>
 
-    <section id="game-panel" class="game-panel" aria-label="Juego Línea 4">
-      <div class="game-toolbar">
-        <div class="game-options">
-          <label for="game-mode">Modo de juego</label>
-          <select id="game-mode" name="game-mode">
-            <option value="cpu">Contra la computadora</option>
-            <option value="local">Dos jugadores</option>
+    <section id="setup-screen" class="screen setup-screen" hidden>
+      <header class="screen-heading">
+        <button id="back-home" class="button button-quiet" type="button">← Inicio</button>
+        <div><p class="eyebrow">PREPARA EL ENFRENTAMIENTO</p><h2>Nueva partida</h2></div>
+        <span class="flag-mark">🇩🇴</span>
+      </header>
+      <div class="setup-grid">
+        <article class="setup-card">
+          <h3>01 · Jugadores</h3>
+          <label for="setup-mode">¿Cómo quieres jugar?</label>
+          <select id="setup-mode"><option value="cpu">Contra la máquina</option><option value="local">Dos jugadores · mismo dispositivo</option><option value="online" disabled>En línea · próximamente</option></select>
+          <label for="setup-level">Nivel de la máquina</label>
+          <select id="setup-level">
+            <option value="beginner">Novato</option><option value="easy">Aficionado</option><option value="intermediate" selected>Pelotero</option><option value="hard">MVP</option><option value="expert">Salón de la Fama</option>
           </select>
-          <label for="difficulty" id="difficulty-label">Nivel de dificultad</label>
-          <select id="difficulty" name="difficulty">
-            <option value="beginner">Principiante</option>
-            <option value="easy">Fácil</option>
-            <option value="intermediate" selected>Intermedio</option>
-            <option value="hard">Difícil</option>
-            <option value="expert">Experto</option>
-          </select>
-        </div>
-        <div class="game-actions">
-          <button id="new-game" class="button button-primary" type="button">Nueva partida</button>
-        </div>
+        </article>
+        <article class="setup-card">
+          <h3>02 · Estadio</h3>
+          <label for="setup-theme">Elige el escenario</label>
+          <select id="setup-theme"><option value="baseball">⚾ Estadio de béisbol</option><option value="basketball">🏀 Arena de baloncesto</option><option value="colmado">🏪 Colmado dominicano</option></select>
+          <p class="setup-hint">Cada escenario tendrá su propia ambientación.</p>
+        </article>
+        <article class="setup-card">
+          <h3>03 · Tus fichas</h3>
+          <label for="setup-chip">Estilo de fichas</label>
+          <select id="setup-chip"><option value="classic">Clásicas · rojo y dorado</option><option value="stars">Estrellas</option><option value="baseball">Béisbol</option><option value="basketball">Baloncesto</option><option value="hearts">Corazones</option></select>
+          <p class="setup-hint">El tablero conserva los colores de LÍNEA 4 RD.</p>
+        </article>
+        <article class="setup-card">
+          <h3>04 · Reglas</h3>
+          <div class="rule-line"><span>Objetivo</span><strong>Conectar 4 fichas</strong></div>
+          <div class="rule-line"><span>Direcciones</span><strong>Horizontal, vertical o diagonal</strong></div>
+          <div class="rule-line"><span>Turnos</span><strong>Una ficha por turno</strong></div>
+          <p class="setup-hint">Gana quien conecte primero cuatro fichas.</p>
+        </article>
       </div>
-
-      <div class="status-row" aria-live="polite">
-        <p id="game-status">Tu turno. ¡Conecta cuatro!</p>
-        <p id="score" class="score">Jugador 1 <strong>0</strong> · Jugador 2 <strong>0</strong></p>
-      </div>
-
-      <div class="board-wrap">
-        <div id="game-board" class="game-board" role="grid" aria-label="Tablero de siete columnas y seis filas">
-          <!-- Las casillas del tablero se generan desde app.js -->
-        </div>
-      </div>
-
-
-      <div class="quick-controls">
-        <label for="theme-select">Escenario</label>
-        <select id="theme-select"><option value="baseball">Estadio de béisbol</option><option value="basketball">Cancha de baloncesto</option><option value="colmado">Colmado dominicano</option></select>
-        <button id="rules-toggle" class="button button-quiet" type="button">Reglas</button>
-        <button id="sound-toggle" class="button button-quiet" type="button">Sonido: activado</button>
-      </div>
-
-      <div class="legend" aria-label="Jugadores">
-        <span><i class="legend-piece player-one"></i> Jugador 1</span>
-        <span><i class="legend-piece player-two"></i><span id="opponent-label">Computadora</span></span>
-      </div>
+      <button id="start-game" class="button button-primary start-game" type="button">COMENZAR PARTIDA <span>→</span></button>
     </section>
 
-    <section class="lower-panel">
-      <article class="record-card">
-        <h2>Tu récord</h2>
-        <p id="record">Victorias: 0</p>
-        <button id="reset-record" class="button button-quiet" type="button">Reiniciar récord</button>
-      </article>
-      <article class="record-card">
-        <h2>Personaliza tu partida</h2>
-        <p>Muy pronto: nuevas fichas, colores, fondos y tableros para desbloquear.</p>
-      </article>
-    </section>
-
-
-    <section class="share-panel record-card" aria-label="Compartir el juego">
-      <h2>Invita a tus amigos a jugar</h2>
-      <p>Escanea el código QR o comparte LÍNEA 4 RD por tu aplicación favorita.</p>
-      <div class="share-content">
-        <img id="share-qr" alt="Código QR para compartir el juego" width="180" height="180">
-        <div class="share-actions">
-          <button id="share-native" class="button button-primary" type="button">Compartir</button>
-          <button id="copy-link" class="button button-quiet" type="button">Copiar enlace</button>
-          <button id="share-whatsapp" class="button button-quiet" type="button">WhatsApp</button>
-          <button id="share-facebook" class="button button-quiet" type="button">Facebook</button>
-          <button id="share-telegram" class="button button-quiet" type="button">Telegram</button>
-          <button id="share-x" class="button button-quiet" type="button">X</button>
+    <section id="game-screen" class="screen game-screen" hidden>
+      <header class="game-heading">
+        <button id="home-button" class="button button-quiet" type="button">← Menú</button>
+        <div class="brand">
+          <span class="brand-mark">4</span>
+          <div><p class="eyebrow">REPÚBLICA DOMINICANA</p><h1>LÍNEA 4 <span>RD 🇩🇴</span></h1></div>
         </div>
-      </div>
-      <input id="share-url" class="share-url" type="text" readonly aria-label="Enlace público del juego">
+        <button id="replay-button" class="button button-primary" type="button">Revancha</button>
+      </header>
+      <section id="game-panel" class="game-panel" aria-label="Juego Línea 4">
+        <div class="status-row" aria-live="polite">
+          <p id="game-status">Tu turno. ¡Conecta cuatro!</p>
+          <p id="score" class="score">Victorias 0 · Derrotas 0 · Empates 0</p>
+        </div>
+        <div class="board-wrap">
+          <div id="game-board" class="game-board" role="grid" aria-label="Tablero de siete columnas y seis filas"></div>
+        </div>
+        <div class="legend" aria-label="Jugadores">
+          <span><i class="legend-piece player-one"></i> Jugador 1</span>
+          <span><i class="legend-piece player-two"></i><span id="opponent-label">Computadora</span></span>
+        </div>
+        <div class="quick-controls">
+          <button id="rules-toggle" class="button button-quiet" type="button">Ver reglas</button>
+          <button id="sound-toggle" class="button button-quiet" type="button">Sonido: activado</button>
+        </div>
+      </section>
+      <section class="lower-panel">
+        <article class="record-card"><h2>Tu récord</h2><p id="record">Victorias: 0</p><button id="reset-record" class="button button-quiet" type="button">Reiniciar récord</button></article>
+        <article class="record-card"><h2>Configuración</h2><p id="match-summary">Partida contra la máquina · Estadio de béisbol</p><button id="change-setup" class="button button-quiet" type="button">Cambiar partida</button></article>
+      </section>
+      <section class="share-panel record-card" aria-label="Compartir el juego">
+        <h2>Invita a tus amigos a jugar</h2><p>Escanea el código QR o comparte LÍNEA 4 RD por tu aplicación favorita.</p>
+        <div class="share-content"><img id="share-qr" alt="Código QR para compartir el juego" width="180" height="180"><div class="share-actions">
+          <button id="share-native" class="button button-primary" type="button">Compartir</button><button id="copy-link" class="button button-quiet" type="button">Copiar enlace</button><button id="share-whatsapp" class="button button-quiet" type="button">WhatsApp</button><button id="share-facebook" class="button button-quiet" type="button">Facebook</button><button id="share-telegram" class="button button-quiet" type="button">Telegram</button><button id="share-x" class="button button-quiet" type="button">X</button>
+        </div></div><input id="share-url" class="share-url" type="text" readonly aria-label="Enlace público del juego">
+      </section>
+      <footer class="site-footer"><p>LÍNEA 4 RD 🇩🇴 · Hecho para jugar y compartir.</p></footer>
     </section>
-
-    <footer class="site-footer">
-      <p>LÍNEA 4 RD 🇩🇴 · Hecho para jugar y compartir.</p>
-    </footer>
   </main>
   <script src="./app.js" defer></script>
 </body>
