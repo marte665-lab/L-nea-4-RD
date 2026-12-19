@@ -391,3 +391,15 @@ body[data-chip="hearts"] .game-cell.player-one:before,body[data-chip="hearts"] .
 @keyframes confetti-fall{to{transform:translate3d(var(--dx,0),110vh,0) rotate(540deg);opacity:.08}}
 @media(hover:hover){.button:hover,.piece-option:hover,.power-option:not(:disabled):hover{filter:brightness(1.08)}}
 @media(prefers-reduced-motion:reduce){.screen{opacity:1!important;transform:none!important;transition:none!important}.game-cell .piece.spring-enter,.winning-stroke,.confetti-layer i{animation:none!important}.button,.piece-option,.power-option,.setup-card select,.setup-card input{transition:none!important}.game-cell.winning{animation:none!important}}
+
+
+/* LÍNEA 4 RD · física de fichas, brillo ganador y aviso de columna */
+@keyframes caidaFicha{0%{transform:translateY(-380px) scale(.95);opacity:.7}65%{transform:translateY(0) scale(1.03);opacity:1}82%{transform:translateY(-16px) scale(.98)}100%{transform:translateY(0) scale(1)}}
+.ficha-animada{animation:caidaFicha .45s cubic-bezier(.25,1,.5,1) forwards}
+@keyframes brilloGanador{0%,100%{transform:scale(1);box-shadow:0 0 12px #ffd700,0 0 24px #ff8c00}50%{transform:scale(1.12);box-shadow:0 0 20px #fff,0 0 35px #ffd700}}
+.ficha-ganadora{animation:brilloGanador .85s ease-in-out infinite;z-index:10}
+@keyframes sacudidaError{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.error-columna{animation:sacudidaError .3s ease-in-out}
+button{transition:transform .12s ease,filter .15s ease}
+button:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.ficha-animada,.ficha-ganadora,.error-columna{animation:none!important}button,button:active{transition:none!important}}
